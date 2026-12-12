@@ -2,6 +2,19 @@
 
 All notable changes to brief2mp4. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.8.1] - 2026-12-13
+
+### Added
+- **Cross-platform Blender render presets (`--preset`).** `b2m3d blender` now accepts `--preset preview | animation | fast-cycles | hero` (explicit flags still override): `preview` (EEVEE 960×540, 16 spp), `animation` (EEVEE 1080p, 32 spp with raytracing enabled for fast multi-frame renders), `fast-cycles` (Cycles 1080p, 48 spp + OIDN + persistent data), and `hero` (Cycles 1080p, 128 spp for glass and beauty stills).
+- **`msaa` shot key** in `b2m3d hf` (`shot.json`) to configure multisampling when bloom post-processing is active (defaults to `4`).
+
+### Changed
+- **Tuned Blender EEVEE and Cycles defaults in `3d/templates/blender_shot.py`.** Enables `use_persistent_data` (avoids per-frame BVH and texture rebuilds on multi-frame renders), OIDN `RGB_ALBEDO_NORMAL`, `use_light_tree`, indirect firefly clamping (`sample_clamp_indirect = 10.0`), fast PNG compression (`15`), and explicit EEVEE raytracing, sample count, and soft-shadow settings.
+
+### Fixed
+- **Three.js hardware MSAA restored in `3d/templates/shot-runtime.js`.** When `bloom` is off, the runtime now renders directly via `renderer.render()` instead of routing through an un-multisampled `EffectComposer`, restoring crisp WebGL anti-aliased edges. When `bloom` is on, it allocates a multisampled `HalfFloatType` `WebGLRenderTarget`.
+- **Single-frame Blender still angle.** `blender_shot.py` no longer overwrites `frame=1` with `orbit_to` when `frames == 1`; single-frame stills now keep the `orbit_from` front-3/4 angle.
+
 ## [0.8.0] - 2026-11-22
 
 ### Added

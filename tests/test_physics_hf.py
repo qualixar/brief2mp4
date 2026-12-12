@@ -81,6 +81,15 @@ def test_hf_project_is_offline_and_seekable(tmp_path, parts):
         assert token not in runtime, f"{token} breaks frame seeking"
     assert 'tonemapping ?? "neutral"' in runtime and "envIntensity ?? 0.35" in runtime
     assert "buildReady" in runtime
+    assert "if (SHOT.bloom)" in runtime and "renderer.render(scene, camera)" in runtime
+
+
+def test_hf_accepts_msaa_key_and_blender_rejects_unknown_preset(tmp_path, parts):
+    from b2m3d import blender, hf
+    res = hf.scaffold(make_shot(tmp_path, parts, msaa=4), tmp_path / "proj")
+    assert res["warnings"] == []
+    with pytest.raises(ValueError, match="unknown blender preset"):
+        blender.render(parts["shell"], tmp_path / "out", preset="nonexistent")
 
 
 def test_hf_defaults_are_neutral_and_kicker_is_empty(tmp_path, parts):

@@ -56,6 +56,12 @@ def test_blender_renders_opaque_and_transparent(tmp_path, parts):
     assert alpha["video"]["encoder"] == "prores_ks" and alpha["video"]["path"].endswith(".mov")
     assert ffprobe(tmp_path / "a.mov")["codec_name"] == "prores"
 
+    eevee = cli_json("blender", str(parts["cover"]), str(tmp_path / "f3"),
+                     "--preset", "preview", "--frames", "2", "--look", "dramatic")
+    assert eevee["engine"] in {"BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"}
+    assert eevee["preset"] == "preview" and eevee["samples"] == 16
+    assert len(list((tmp_path / "f3").glob("frame_*.png"))) == 2
+
 
 @needs_npx
 @pytest.mark.skipif(BASH is None, reason="uses detect_3d.sh")
