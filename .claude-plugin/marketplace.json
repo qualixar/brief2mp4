@@ -48,8 +48,8 @@
         "source": "url",
         "url": "https://github.com/qualixar/brief2motion.git"
       },
-      "description": "Website animation skill: turn a plain brief into a site with professional motion, checked in a real browser. Site mode for whole sites (plan, wireframes, tokens, design, motion, then layout, accessibility, journey and meta checks), 27 motion patterns, GSAP scroll stories, three.js 3D product pages, kinetic type, page transitions, data stories, particles and 32 visual styles. Installed with brief2mp4.",
-      "version": "1.1.0",
+      "description": "Studio-grade website motion and UI skill: 12 zero-dependency WebGL2 shaders, React and Next.js + Tailwind v4 + shadcn/ui parity with Component Mode, self-hosted pro typography, studio UI blocks (navbars, CTAs/pricing, dashboards, footers, 60fps micro-interactions, 3D icons), site mode, 27 motion patterns, 32 visual styles, and real-Chrome verification. Installed with brief2mp4.",
+      "version": "2.0.0",
       "author": {
         "name": "Varun Pratap Bhardwaj"
       },
@@ -59,6 +59,11 @@
       "keywords": [
         "website-animation",
         "web-animation",
+        "webgl2",
+        "shaders",
+        "nextjs",
+        "tailwind",
+        "shadcn",
         "gsap",
         "scroll-animation",
         "threejs",
