@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>brief2mp4 Example 11 — Rooftop Strike (Anime Sakuga)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #17142b; }
+  #root { position: relative; width: 1920px; height: 1080px; }
+  canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+  #title-wrap {
+    position: absolute; left: 112px; top: 112px; opacity: 0;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.08em; color: #f7f1e3;
+    text-shadow: 0 6px 0 #120e1c, 0 0 28px rgba(255, 157, 59, 0.45);
+  }
+  #title-wrap .main { font-size: 132px; line-height: 1; font-weight: 900; }
+  #title-wrap .bar { width: 220px; height: 10px; background: #e63946; margin-top: 14px; border: 3px solid #120e1c; }
+</style>
+<script src="./vendor/gsap.min.js"></script>
+<script src="./sakuga.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="rooftop-strike" data-width="1920" data-height="1080" data-duration="6" data-fps="24">
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <div id="title-wrap"><div class="main">STRIKE.</div><div class="bar"></div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  const W = 1920, H = 1080, FPS = 24, DUR = 6;
+  const A = window.B2MAnime;
+  const ctx = document.getElementById('stage').getContext('2d');
+  const titleEl = document.getElementById('title-wrap');
+
+  const HIT = { startFrame: 47, windup: 8, smear: 2, impact: 2, freeze: 6, settle: 79 };
+  const INK = '#120e1c';
+
+  function poly(pts, fill, stroke, lw) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke && lw) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); }
+  }
+
+  function drawSkyAndCity(t, drawing, camX) {
+    // Banded twilight sky (hard anime sky steps, no muddy greys).
+    const bands = ['#120e24', '#17142b', '#221c3d', '#312652', '#4a3160', '#704166'];
+    const bh = Math.ceil(680 / bands.length);
+    bands.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, i * bh, W, bh + 4); });
+
+    // Crescent harvest moon positioned cleanly in upper center sky (clear of title safe zone).
+    const mx = 1010 - camX * 0.04, my = 205;
+    const glow = ctx.createRadialGradient(mx, my, 30, mx, my, 270);
+    glow.addColorStop(0, 'rgba(255, 195, 110, 0.34)');
+    glow.addColorStop(1, 'rgba(255, 157, 59, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    ctx.beginPath(); ctx.arc(mx, my, 92, 0, Math.PI * 2);
+    ctx.fillStyle = '#f7e4b5'; ctx.fill();
+    ctx.beginPath(); ctx.arc(mx + 26, my - 12, 82, 0, Math.PI * 2);
+    ctx.fillStyle = '#17142b'; ctx.fill();
+
+    // Distant skyline (no harsh outlines on far buildings).
+    for (let i = 0; i < 22; i++) {
+      const bx = i * 110 - (camX * 0.18) % 110 - 60;
+      const bw = 64 + Math.floor(A.hash(i, 1, 0) * 56);
+      const bh2 = 160 + Math.floor(A.hash(i, 2, 0) * 260);
+      ctx.fillStyle = i % 2 ? '#1c1836' : '#241e42';
+      ctx.fillRect(bx, 760 - bh2, bw, bh2 + 120);
+      for (let wy = 760 - bh2 + 22; wy < 720; wy += 28) {
+        for (let wx = bx + 12; wx < bx + bw - 14; wx += 18) {
+          if (A.hash(wx | 0, wy | 0, 5) > 0.62) {
+            ctx.fillStyle = (drawing + wx) % 17 === 0 ? '#ffd166' : '#ff9d3b';
+            ctx.fillRect(wx, wy, 7, 10);
+          }
+        }
+      }
+    }
+
+    // Foreground rooftop ledge with warm amber key rim on top edge.
+    poly([[-80, 770], [W + 80, 770], [W + 80, H + 40], [-80, H + 40]], '#1e1933', INK, 6);
+    ctx.fillStyle = '#2a2448';
+    for (let tx = -40; tx < W + 60; tx += 120) {
+      const ox = tx - (camX * 0.65) % 120;
+      ctx.fillRect(ox, 774, 112, 26);
+    }
+    ctx.fillStyle = '#ff9d3b';
+    ctx.fillRect(0, 768, W, 6);
+  }
+
+  function drawBellTower(bellX, bellY, shakeAng, shockP) {
+    ctx.save();
+    ctx.translate(bellX, bellY);
+
+    // Timber belfry frame.
+    poly([[-220, -340], [220, -340], [250, -290], [-250, -290]], '#2b223d', INK, 7);
+    poly([[-200, -290], [-162, -290], [-162, 220], [-200, 220]], '#231b33', INK, 6);
+    poly([[162, -290], [200, -290], [200, 220], [162, 220]], '#231b33', INK, 6);
+    ctx.fillStyle = '#ff9d3b';
+    ctx.fillRect(-200, -290, 9, 510);
+
+    // Hanging bronze bell with cel shadow band + warm left rim.
+    ctx.save();
+    ctx.translate(0, -290);
+    ctx.rotate(shakeAng);
+    const bellPts = [
+      [-55, 25], [55, 25], [108, 125], [148, 330], [176, 385],
+      [-176, 385], [-148, 330], [-108, 125]
+    ];
+    poly(bellPts, '#b57b3c', INK, 8);
+    // Hard shadow on right side (away from upper-left moon key light).
+    poly([[12, 25], [55, 25], [108, 125], [148, 330], [176, 385], [34, 385], [22, 175]], '#6e4522', null, 0);
+    // Crisp amber specular band on left flank.
+    poly([[-44, 52], [-22, 52], [-66, 355], [-110, 355]], '#f7d08a', null, 0);
+    // Horizontal bronze relief bands (half-weight interior lines).
+    ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-112, 165); ctx.lineTo(112, 165); ctx.moveTo(-150, 332); ctx.lineTo(150, 332); ctx.stroke();
+    // Re-stroke exterior outline boldly (3-weight line hierarchy).
+    poly(bellPts, null, INK, 8);
+    ctx.restore();
+
+    // Expanding golden resonance rings after impact.
+    if (shockP > 0 && shockP < 1) {
+      for (let r = 0; r < 3; r++) {
+        const rp = A.clamp(shockP * 1.4 - r * 0.22, 0, 1);
+        if (rp <= 0 || rp >= 1) continue;
+        ctx.save();
+        ctx.globalAlpha = (1 - rp) * 0.85;
+        ctx.strokeStyle = r === 0 ? '#f7f1e3' : '#ff9d3b';
+        ctx.lineWidth = (1 - rp) * 14 + 3;
+        ctx.beginPath();
+        ctx.arc(0, -45, 95 + rp * 760, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawHero(x, y, pose, drawing, staffAng) {
+    ctx.save();
+    ctx.translate(x, y);
+    const wave = (k) => Math.sin(drawing * 0.72 + k);
+
+    // Signature torn crimson scarf streaming left (settles last).
+    const scarfPts = [];
+    const scarfLen = pose === 'settle' ? 145 : 225;
+    for (let i = 0; i <= 7; i++) {
+      const u = i / 7;
+      scarfPts.push([-22 - u * scarfLen, -172 + wave(i * 0.7) * (10 + u * 26) + u * 22]);
+    }
+    const scarfPoly = [];
+    scarfPts.forEach(([sx, sy], i) => scarfPoly.push([sx, sy - (16 - i * 1.2)]));
+    for (let i = scarfPts.length - 1; i >= 0; i--) {
+      const notch = i === scarfPts.length - 1 ? 0 : (16 - i * 1.2);
+      scarfPoly.push([scarfPts[i][0], scarfPts[i][1] + notch]);
+    }
+    poly(scarfPoly, '#e63946', INK, 6);
+    // Hard shadow strip along lower scarf.
+    ctx.strokeStyle = '#991b2b'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    scarfPts.forEach(([sx, sy], i) => { if (i === 0) ctx.moveTo(sx, sy + 6); else ctx.lineTo(sx, sy + 6); });
+    ctx.stroke();
+
+    // Legs (sprint stride, aerial tuck, or planted strike stance).
+    let lFoot = [-48, 0], rFoot = [58, 0], torsoLean = 0.24;
+    if (pose === 'sprint') {
+      const s = Math.sin(drawing * 1.15);
+      lFoot = [-55 * s - 12, Math.min(0, -34 * Math.cos(drawing * 1.15))];
+      rFoot = [55 * s + 12, Math.min(0, 34 * Math.cos(drawing * 1.15))];
+      torsoLean = 0.38;
+    } else if (pose === 'windup') {
+      lFoot = [-36, -18]; rFoot = [46, -42]; torsoLean = -0.35;
+    } else if (pose === 'strike' || pose === 'settle') {
+      lFoot = [-74, 0]; rFoot = [78, 0]; torsoLean = 0.45;
+    }
+
+    // Back leg + front leg.
+    poly([[-12, -96], [14, -96], [lFoot[0] + 18, lFoot[1]], [lFoot[0] - 18, lFoot[1]]], '#1a1730', INK, 6);
+    poly([[-8, -96], [22, -96], [rFoot[0] + 20, rFoot[1]], [rFoot[0] - 18, rFoot[1]]], '#252040', INK, 6);
+
+    // Torso & hooded storm-cloak (high-contrast bone-slate base + cool shadow so hero pops at 160 px silhouette).
+    ctx.save();
+    ctx.translate(0, -96);
+    ctx.rotate(torsoLean);
+    poly([[-44, -96], [42, -96], [56, 22], [-66, 28]], '#d6cfe0', INK, 7);
+    poly([[4, -96], [42, -96], [56, 22], [12, 22]], '#6d668c', null, 0);
+    // Warm amber rim light along left shoulder/back edge.
+    ctx.strokeStyle = '#ff9d3b'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-42, -94); ctx.lineTo(-62, 22); ctx.stroke();
+
+    // Head + spiky dark navy hair + sharp amber eye.
+    ctx.beginPath(); ctx.arc(10, -126, 32, 0, Math.PI * 2);
+    ctx.fillStyle = '#f2c8a2'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    // Hair mass with spikes.
+    poly([
+      [-26, -124], [-42, -148], [-12, -152], [-18, -172], [14, -158],
+      [42, -162], [38, -138], [52, -128], [22, -122], [-4, -136], [-22, -110]
+    ], '#191b33', INK, 6);
+    // Amber eye glint.
+    poly([[18, -128], [34, -126], [30, -118], [16, -120]], '#ffb703', INK, 2.5);
+
+    // Striker staff + arm swinging through the arc.
+    ctx.save();
+    ctx.translate(16, -68);
+    ctx.rotate(staffAng);
+    poly([[-14, -14], [92, -10], [92, 10], [-14, 14]], '#d6cfe0', INK, 6);
+    // Brass-bound wooden striker staff.
+    poly([[-120, -9], [235, -9], [235, 9], [-120, 9]], '#6b4226', INK, 5);
+    poly([[188, -14], [244, -14], [244, 14], [188, 14]], '#f0b44c', INK, 5);
+    ctx.restore();
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawRain(f) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(247, 241, 227, 0.28)';
+    ctx.lineWidth = 2.5;
+    for (let i = 0; i < 42; i++) {
+      const rx = ((A.hash(i, 11, 0) * 2200 - f * 38) % 2200 + 2200) % 2200 - 120;
+      const ry = ((A.hash(i, 12, 0) * 1200 + f * 72) % 1200);
+      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 22, ry + 56); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function renderAt(t) {
+    const f = A.frameAt(t, FPS);
+    const held = A.onTwos(t, FPS);
+    const beat = A.hitPhase(f, HIT);
+    const bellX = 1410, bellY = 550;
+
+    // 2-value stark black-and-white impact frames (frames 57-58).
+    if (beat.phase === 'impact') {
+      A.drawImpactFrame(ctx, W, H, {
+        cx: bellX - 120, cy: bellY - 20,
+        invert: (f - 57) % 2 === 1,
+        bg: '#f7f1e3', ink: '#120e1c',
+        rays: 44, innerR: 95, seed: f * 13
+      });
+      titleEl.style.opacity = '0';
+      return;
+    }
+
+    // Impact-freeze camera shake runs strictly on ones (frames 59-64).
+    const [sx, sy] = A.cameraShake(t, 59, 6, 14, FPS, 29);
+
+    ctx.save();
+    ctx.translate(sx, sy);
+
+    const camX = f < 48 ? held.time * 420 : 840;
+    drawSkyAndCity(t, held.drawing, camX);
+
+    // Bell swing & shockwaves after impact.
+    let bellAng = 0, shockP = 0;
+    if (f >= 59) {
+      const dt = (f - 59) / FPS;
+      bellAng = -Math.sin(dt * 11) * 0.28 * Math.exp(-dt * 1.4);
+      shockP = A.clamp(dt / 2.0, 0, 1);
+    }
+    drawBellTower(bellX, bellY, bellAng, shockP);
+
+    // Hero positioning & pose per phase.
+    let hx = 280, hy = 770, pose = 'sprint', staffAng = -0.35;
+    if (beat.phase === 'before') {
+      const u = A.clamp(held.time / 2.0, 0, 1);
+      hx = A.lerp(240, 880, u);
+      hy = 770 - Math.abs(Math.sin(held.drawing * 1.15)) * 22;
+      pose = 'sprint';
+      staffAng = -0.45 + Math.sin(held.drawing * 1.15) * 0.18;
+    } else if (beat.phase === 'windup') {
+      const u = A.clamp(Math.floor(beat.relFrame / 2) / 3, 0, 1);
+      hx = A.lerp(880, 1020, u);
+      hy = 770 - Math.sin(u * Math.PI * 0.85) * 165;
+      pose = 'windup';
+      staffAng = A.lerp(-0.9, -2.35, u);
+    } else if (beat.phase === 'smear') {
+      hx = 1075; hy = 695; pose = 'strike'; staffAng = 0.05;
+    } else if (beat.phase === 'freeze') {
+      hx = 1090; hy = 770; pose = 'strike'; staffAng = 0.12;
+    } else {
+      const settleU = A.clamp((f - 65) / 36, 0, 1);
+      hx = A.lerp(1090, 1045, settleU);
+      hy = 770; pose = 'settle'; staffAng = A.lerp(0.12, 0.32, settleU);
+    }
+
+    drawHero(hx, hy, pose, f >= 59 && f <= 64 ? 30 : held.drawing, staffAng);
+
+    // Sakuga VFX overlays driven purely by frame phase.
+    if (beat.phase === 'windup') {
+      A.drawSpeedLines(ctx, hx + 80, hy - 140, {
+        count: 64, rx: 340, ry: 220, outer: 1300, color: '#f7f1e3', alpha: 0.42, seed: held.drawing
+      });
+    } else if (beat.phase === 'smear') {
+      A.drawSmearArc(ctx, hx + 45, hy - 140, {
+        radius: 235, startAngle: -2.4, endAngle: 0.25, thickness: 82,
+        color: '#f7f1e3', accent: '#ff9d3b', ink: INK, seed: 56
+      });
+      A.drawSlash(ctx, 1140, 390, 1345, 620, 0.5, { width: 42, core: '#f7f1e3', edge: '#e63946', ink: INK });
+    } else if (f >= 65) {
+      const pSlam = A.clamp((f - 65) / 42, 0, 1);
+      A.drawGroundSlam(ctx, 1190, 772, pSlam, {
+        spread: 360, plumes: 12, debris: 16,
+        smokeBase: '#e8dfd1', smokeShadow: '#857d99',
+        debrisBase: '#4d4666', debrisShadow: '#231e36', ink: INK, seed: 65
+      });
+      A.drawWindRibbon(ctx, [[860, 640], [1080, 560], [1340, 520], [1640, 480]], pSlam, {
+        width: 14, color: '#f7f1e3', ink: INK, alpha: 0.72
+      });
+    }
+
+    // Hold rain on twos during sprint/settle so cadence stays authentically 12 drawings/s; step on ones during hitstop.
+    drawRain(beat.phase === 'freeze' ? f : held.drawing * 2);
+    ctx.restore();
+
+    // Crisp title lands at 4.0 s and holds steady for the final 1.8 s.
+    const titleP = A.clamp((t - 3.9) / 0.3, 0, 1);
+    titleEl.style.opacity = titleP.toFixed(3);
+    titleEl.style.transform = `translateY(${((1 - titleP) * 26).toFixed(1)}px)`;
+  }
+
+  const state = { t: 0 };
+  const tl = gsap.timeline({ paused: true });
+  tl.to(state, { t: DUR, duration: DUR, ease: 'none', onUpdate: () => renderAt(state.t) });
+  window.__timelines = window.__timelines || {};
+  window.__timelines['rooftop-strike'] = tl;
+  renderAt(0);
+})();
+</script>
+</body>
+</html>

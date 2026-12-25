@@ -4,7 +4,7 @@
 
 <h1 align="center">brief2mp4</h1>
 
-<p align="center"><b>Text to video for Claude Code and Codex. Write a brief, get a finished MP4 of motion graphics, an explainer video, a documentary, a YouTube Short or a 3D animation, checked against every line of your brief before you see it.</b><br>2D explainers · narrated documentaries · maths animations · tutorials · Shorts and Reels · data stories · product launches · logo stings · kinetic type · talking characters · Blender animation · 3D products with physics · 82 art forms from oil painting and Madhubani to manga, synthwave and silent film</p>
+<p align="center"><b>Text to video for Claude Code and Codex. Write a brief, get a finished MP4 of motion graphics, an anime movie or sakuga scene, an explainer video, a documentary, a YouTube Short or a 3D animation, checked against every line of your brief before you see it.</b><br>2D explainers · anime movies and sakuga · narrated documentaries · maths animations · tutorials · Shorts and Reels · data stories · product launches · logo stings · kinetic type · talking characters · Blender animation · 3D products with physics · 82 art forms from oil painting and Madhubani to manga, synthwave and silent film</p>
 
 <table align="center">
   <tr>
@@ -41,6 +41,7 @@
   <a href="#what-it-makes">What it makes</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#film-mode-narrated-explainers-and-documentaries">Film mode</a> ·
+  <a href="#anime-movies-and-sakuga">Anime</a> ·
   <a href="#characters-that-walk-and-talk">Characters</a> ·
   <a href="#the-3d-pack-and-blender-motion-recipes">3D and Blender</a> ·
   <a href="#the-edit-pack">Edit pack</a> ·
@@ -82,6 +83,12 @@ https://github.com/user-attachments/assets/40f4f310-5ce1-46b9-a899-ded3ba520e79
   </tr>
   <tr>
     <td colspan="2" valign="top">
+      <img src="assets/example11-anime-action.webp" width="100%" alt="Example 11, Rooftop Strike: four frames from a 6-second 24 fps anime action shot made with brief2mp4 Anime Mode — sprint on twos, tapered smear arc, stark two-value black-and-white impact flash, and bronze bell shockwaves with ground-slam smoke and STRIKE title">
+      <b>Anime sakuga action, zero GPU, 6 s.</b> A night courier sprints on twos, whips a tapered smear arc, hits a two-frame black-and-white impact flash, freezes on impact with camera shake, and lands ground-slam debris. Built with <code>anime/sakuga.js</code> and verified with <code>anime_check.py</code>. <a href="examples/11-anime-action/">How it was made</a>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
       <img src="assets/example09-three-skins.webp" width="100%" alt="Example 09 at the same moment in three skins: a boy points at a crow and says Hey crow, that is my kite! in paper cut-out, cel-shaded anime and shadow puppet">
       <b>Talking characters, three looks, one scene file.</b> A boy and a crow argue over a kite: the same rig, poses and mouth track in paper cut-out, anime and shadow puppet. <a href="examples/09-story-characters/">How it was made</a>
     </td>
@@ -108,7 +115,7 @@ brief2mp4 is a free, MIT-licensed agent skill for AI video that you can trust li
 
 <p align="center">⭐ <b>Free and MIT. If brief2mp4 makes a video you keep, <a href="https://github.com/qualixar/brief2mp4">star the repo</a></b>; it is how other Claude Code and Codex users find it. Made something? Post it in <a href="https://github.com/qualixar/brief2mp4/discussions/categories/show-and-tell">Show and tell</a>.</p>
 
-<p align="center"><b>New in 0.8.0:</b> <a href="#film-mode-narrated-explainers-and-documentaries">film mode</a>, from one brief to a finished explainer or documentary; six tested <a href="#the-3d-pack-and-blender-motion-recipes">Blender motion recipes</a>; delivery checks that never pass what they did not measure. From 0.7.0: <a href="#art-forms-ask-for-a-look-by-name">82 art forms</a> and the six-app <a href="#the-edit-pack">edit pack</a>. All changes: <a href="CHANGELOG.md">CHANGELOG.md</a>.</p>
+<p align="center"><b>New in 0.9.0:</b> <a href="#anime-movies-and-sakuga">Anime mode</a> — a built-in zero-GPU sakuga VFX &amp; 24 fps timing kit (<code>anime/sakuga.js</code>), deterministic <code>three-vrm</code> 3D anime starter, mechanical drawing-cadence &amp; hit-strip checks (<code>anime_check.py</code>), and a cross-platform hardware probe (<code>anime_probe.py</code>) that detects your Mac, Windows, or Linux setup and asks before installing optional voice, music, upscaling, or GPU anime models. From 0.8.0: <a href="#film-mode-narrated-explainers-and-documentaries">film mode</a> and six tested <a href="#the-3d-pack-and-blender-motion-recipes">Blender motion recipes</a>. All changes: <a href="CHANGELOG.md">CHANGELOG.md</a>.</p>
 
 ## Quick start
 
@@ -163,6 +170,7 @@ Name the kind of video in your brief and the agent follows that format's beat sh
 | **Tutorial intros and callouts** | title and chapter cards, callouts and zooms over your screen recording | HyperFrames + your recording | [format](plugin/skills/brief2mp4/references/formats.md#tutorial-and-screen-recording-intros) |
 | **Edited tutorials, vlogs and skits from footage** | clips cut on a timeline, a voice-over mixed over ducked music, titles on top | edit pack | [edit pack guide](docs/edit-pack.md), [example 07](examples/07-edit-tutorial/BRIEF.md) |
 | **Stories and skits with characters** | situation, want, obstacle, turn; characters that walk, blink and lip-sync to the voice | character kit | [character kit](plugin/skills/brief2mp4/characters/README-CHARACTERS.md), [example 09](examples/09-story-characters/) |
+| **Anime movies and sakuga action** | 9-stage studio workflow with 3 approval gates, 24 fps on-twos timing, 34-frame impact hits, 3D VRM avatars, plus tailored optional voice/music/GPU models probed per machine | anime mode | [anime mode guide](docs/anime-mode.md), [example 11](examples/11-anime-action/) |
 | **YouTube Shorts, Reels, TikTok** | 9:16 safe zones, a hook in the first frame, a change every 2-4 s, loopable endings | HyperFrames | [format](plugin/skills/brief2mp4/references/formats.md#vertical-shorts-and-reels-916), [example 06](examples/06-vertical-short/BRIEF.md) |
 | **Data stories** | charts that draw from the baseline, numbers that count to the exact value | HyperFrames + SVG/D3 | [format](plugin/skills/brief2mp4/references/formats.md#data-stories-and-charts) |
 | **Product launches** | problem, reveal, features, call to action; real UI recreated sharp | HyperFrames, 3D pack, Blender | [format](plugin/skills/brief2mp4/references/formats.md#product-launch-and-feature-announcements) |
@@ -230,6 +238,28 @@ python3 plugin/skills/brief2mp4/scripts/character_project.py \
 ```
 
 Read next: the [character kit](plugin/skills/brief2mp4/characters/README-CHARACTERS.md) and [example 09](examples/09-story-characters/).
+
+## Anime movies and sakuga
+
+Ask for an anime clip, a sakuga fight or hit scene, an anime opening, a manga sequence brought to life, or a cel-shaded 3D VRM character, and brief2mp4 switches into **Anime mode**. You do not need a gaming PC or any technical knowledge of CUDA, VRAM, or Apple Silicon to get started.
+
+The first thing your agent does (in Claude Code, Codex, or Antigravity) is inspect your exact computer—macOS, Windows, or Linux—and tell you in plain English what works immediately and which optional tools fit your machine:
+
+```bash
+# inspects OS, RAM, Apple Silicon or NVIDIA VRAM, and lists tailored options
+python3 plugin/skills/brief2mp4/scripts/anime_probe.py
+```
+
+- **Works immediately on every Mac, Windows, and Linux laptop (zero GPU, zero extra downloads):** deterministic 24 fps timing (`onTwos`, `onThrees`), 34-frame hit choreography (wind-up, tapered smear arc, 1–2 frame black-and-white impact flash, hitstop camera shake, ground-slam smoke & debris, wind ribbons, blade slashes) in `anime/sakuga.js`, the `cel-shaded` Character Kit, 82 art forms (`cel-shaded`, `retro-anime`, `manga`, `chibi`, `toon-3d`), deterministic 3D cel-shaded anime heroes via `@pixiv/three-vrm` (`templates/threejs/vrm-stage.html`), and Blender.
+- **Optional anime departments tailored to your hardware (agent asks first before downloading):** if you want voice acting (`GPT-SoVITS`, MIT), a BPM-locked anime opening song (`ACE-Step 1.5`, MIT), visual model wiring (`ComfyUI`, GPL-3.0 on NVIDIA or Apple Silicon), pose/lineart control (`ControlNet`, Apache-2.0), crisp line upscaling (`Video2X`, AGPL-3.0 on Windows/Linux), selective mechanical/pan smoothing (`RIFE` / `Practical-RIFE`, MIT), PSD layer splitting (`See-through`, Apache-2.0), anime still-to-motion (`AniSora` / `Wan2.2`, Apache-2.0 on NVIDIA), Windows line colouring (`style2paints`), or extra planning skills (`DirectorSKILL`, `Shuohao Skills`, `Claude Animation Base`, `AI Anime Series`), the agent states size, OS fit, license, and free/paid status first and installs only what you approve.
+- **Built like a real anime studio, verified like software:** 9-stage production order with **3 cheap approval stops** (shot list + 6-line locked character model sheet, key pencils, colour script) before full motion, safe per-shot cut splitting and unique-drawing extraction (`scripts/anime_prep.py`), and mechanical verification (`scripts/anime_check.py`) that measures real drawing cadence, builds 16-frame action strips around every hit, and runs 160 px greyscale silhouette checks before `check_delivery.sh`.
+
+```bash
+# try the 6-second zero-GPU sakuga example end to end
+bash examples/11-anime-action/build.sh
+```
+
+Read next: the [anime mode guide](docs/anime-mode.md) (Windows, macOS, and Linux compatibility table), [references/anime.md](plugin/skills/brief2mp4/references/anime.md), [references/anime-tools.md](plugin/skills/brief2mp4/references/anime-tools.md), and [example 11](examples/11-anime-action/).
 
 ## The 3D pack and Blender motion recipes
 
@@ -308,6 +338,7 @@ Every example is a brief you can paste as it is.
 | 08 | [Five worlds](examples/08-brief-becomes-world/BRIEF.md): a brief's words become a 3D city, a 2D chart world and a galaxy in one camera move ([how to make and check it](examples/08-brief-becomes-world/README.md), [video](assets/example08-five-worlds.mp4)) | HyperFrames + Three.js | 25 s |
 | 09 | [Talking characters](examples/09-story-characters/BRIEF.md): a boy and a crow argue over a kite, one scene in several skins ([how to make it](examples/09-story-characters/README.md)) | character kit | 14 s |
 | 10 | [Five motions, one studio](examples/10-3d-motion/BRIEF.md): cloth, a chain, folding, a walk and a loop, cut to music ([how to make it](examples/10-3d-motion/README.md)) | Blender motion recipes | 24 s |
+| 11 | [Rooftop Strike](examples/11-anime-action/BRIEF.md): a 24 fps anime sakuga hit on twos with smear, B&W impact flash, hitstop shake and debris ([how to make it](examples/11-anime-action/README.md)) | anime mode (`sakuga.js`) | 6 s |
 
 ## Write a brief
 
@@ -357,7 +388,7 @@ They work well together: install the HyperFrames skills next to brief2mp4 for de
 
 **Can I use the videos commercially?** The skill is MIT and the videos you make are yours. A few optional parts have their own terms: CC BY pictures and music need the credit that film mode writes into its report for you; the optional F5-TTS voice and MusicGen music models are licensed for non-commercial use only; TRELLIS's GLB export runs non-commercial, research-only components; and Hunyuan3D-2's licence does not cover the EU, UK or South Korea. The generators write a credit and licence file next to each mesh. This is a summary, not legal advice; each guide quotes the licence.
 
-**Does it need a GPU?** No. 2D and Three.js videos render in headless Chrome on an ordinary laptop. Blender uses the GPU when there is one (Metal, OptiX or CUDA) and the CPU otherwise. Only the optional image-to-3D generators want a large GPU; TRELLIS documents an NVIDIA GPU with at least 16 GB.
+**Does it need a GPU?** No. 2D, Anime mode's built-in sakuga kit (`anime/sakuga.js`, Character Kit, `three-vrm`), and Three.js videos render in headless Chrome on an ordinary Mac, Windows, or Linux laptop. Blender uses the GPU when there is one (Metal, OptiX or CUDA) and the CPU otherwise. Only optional local AI models (such as TRELLIS, Wan2.2, AniSora, or See-through) want an NVIDIA GPU—run `scripts/anime_probe.py` (or let the agent run it automatically) to see what fits your computer before downloading anything.
 
 **Does it work on Windows?** Yes, with Git for Windows installed (`install.ps1 -InstallTools` does it), because the scripts are bash. CI runs the install, the doctor and the tests on Windows, macOS and Ubuntu on every change. Full renders are tested on macOS.
 

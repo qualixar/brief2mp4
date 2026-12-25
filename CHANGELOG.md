@@ -2,6 +2,22 @@
 
 All notable changes to brief2mp4. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.9.0] - 2026-12-25
+
+### Added
+- **Anime Mode (anime movies, sakuga action, and cel-shaded shorts).**
+  - **Built-in zero-GPU Sakuga VFX & 24 fps timing kit (`anime/sakuga.js`, `anime/README-ANIME.md`):** pure-function-of-time helpers for `onTwos`, `onThrees`, canonical 34-frame hit phases (`windup`, `smear`, `impact`, `freeze`, `settle`), impact-freeze camera shake on ones, two-value impact frames, converging focus/speed lines, tapered smear arcs, cel-shaded ground-slam smoke and angular debris, wind ribbons, and blade slashes. Runs on macOS, Windows, and Linux with zero GPU or external dependencies.
+  - **Cross-platform machine probe (`scripts/anime_probe.py` + `anime/tools.json`):** detects OS (`macos`, `windows`, `linux`, `wsl`), RAM, Apple Silicon unified memory, or NVIDIA VRAM tier (`cpu`, `apple-silicon`, `gpu-6-8gb`, `gpu-12-16gb`, `gpu-24gb`, `gpu-80gb`), prints plain-English recommendations tailored to the user's computer so agents ask before downloading any optional tool, and supports `--tool <id>` for OS-specific install commands and license summaries.
+  - **Mechanical anime verification (`scripts/anime_check.py`) & post-prep (`scripts/anime_prep.py`):** counts distinct drawings via frame-to-frame luma difference (`tblend` + `signalstats`) to verify held-on-twos/on-threes cadence versus accidental smooth sliding, renders 16-frame sequential action strips around hits, checks 160 px greyscale silhouette contrast, writes 8-panel colour-script strips, and safely extracts unique drawings (`extract-drawings`), holds raw footage on twos (`hold-twos`), and splits clips at shot cuts (`split-shots`) before optional upscaling or interpolation.
+  - **Deterministic 3D anime VRM starter (`templates/threejs/vrm-stage.html`):** HyperFrames + Three.js + `@pixiv/three-vrm` stage stepped sequentially with `vrm.update(1 / 24)` from frame 0, lip-sync/mood expression presets, and synchronized 2D `sakuga.js` VFX overlay.
+  - **Anime Mode guides & references (`references/anime.md`, `references/anime-tools.md`, `docs/anime-mode.md`):** 9-stage studio workflow with 3 cheap approval gates, 6-line locked character model sheet contract, 24 fps timing grammar, line/colour/silhouette rules, voice-first 3-shape lip sync, troubleshooting matrix, and full macOS/Windows/Linux setup & license guide for optional anime departments (`three-vrm`, `GPT-SoVITS`, `ACE-Step 1.5`, `ComfyUI`, `ControlNet`, `See-through`, `Wan2.2`, `AniSora`, `Video2X`, `RIFE` / `Practical-RIFE`, `Sakuga VFX`, `Claude Animation Base`, `DirectorSKILL`, `Shuohao Skills`, `AI Anime Series`, `style2paints`).
+  - **Worked example (`examples/11-anime-action/`, `assets/example11-anime-action.webp`):** 6-second 24 fps zero-GPU sakuga action shot (*Rooftop Strike*) with `BRIEF.md`, `index.html`, `build.sh`, and `README.md`, verified by both `anime_check.py` and `check_delivery.sh`.
+  - **Automated test suite (`tests/test_anime.py`, `tests/test_anime_docs.py`):** verifies `sakuga.js` determinism, all 5 simulated OS/VRAM hardware lanes in `anime_probe.py`, end-to-end FFmpeg cadence/prep/strip/silhouette checks in `anime_prep.py` and `anime_check.py`, and doc/link/license/hygiene invariants.
+
+### Changed
+- **`references/ecosystem.md`:** added the optional anime production tools section with GitHub star counts and licenses verified on 2026-12-25, and updated the `mcp-for-blender` license note to reflect GPL-3.0 from v2.4.0 (earlier releases MIT).
+- **`README.md`, `docs/README.md`, and `SKILL.md`:** added a dedicated **Anime movies and sakuga** section, updated the format router (`references/formats.md`), and updated plugin manifests to `0.9.0`.
+
 ## [0.8.1] - 2026-12-13
 
 ### Added
