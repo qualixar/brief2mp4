@@ -21,12 +21,13 @@
   </tr>
 </table>
 
-<p align="center">The documentary is one command, from <code>BRIEF.md</code> to <code>final.mp4</code>:<br><code>python3 plugin/skills/brief2mp4/scripts/film.py run --project my-film</code></p>
+<p align="center"><b>Install both skills (video + web motion) across any coding agent in one command:</b><br><code>npx -y @qualixar/brief2mp4 &amp;&amp; npx -y @qualixar/brief2motion</code><br>The documentary is one command, from <code>BRIEF.md</code> to <code>final.mp4</code>:<br><code>python3 plugin/skills/brief2mp4/scripts/film.py run --project my-film</code></p>
 
 <p align="center"><a href="https://youtu.be/aP2wHwG_dSA"><b>▶ Watch: Claude Code made a full documentary with brief2mp4 (6 min)</b></a></p>
 
 <p align="center">
   <a href="https://github.com/qualixar/brief2mp4/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/qualixar/brief2mp4?style=flat&color=FF5A1F"></a>
+  <a href="https://www.npmjs.com/package/@qualixar/brief2mp4"><img alt="npm @qualixar/brief2mp4" src="https://img.shields.io/npm/v/@qualixar/brief2mp4?color=FF5A1F&label=npm"></a>
   <a href="https://github.com/qualixar/brief2mp4/releases"><img alt="Release" src="https://img.shields.io/github/v/release/qualixar/brief2mp4?color=FF5A1F"></a>
   <a href="https://github.com/qualixar/brief2mp4/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/qualixar/brief2mp4/actions/workflows/test.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-16130F"></a>
@@ -129,7 +130,8 @@ The agent detects your OS, asks before installing Node, ffmpeg (and Git Bash on 
 
 | You use | Run |
 |---|---|
-| Any coding agent via npm (`npx` one-liner: Claude Code, Codex, Cursor, Windsurf, Antigravity, Hermes, Qoder) | `npx @qualixar/brief2mp4` (and `npx @qualixar/brief2motion` for websites) |
+| Any coding agent via npm (installs **both** `brief2mp4` + `brief2motion` into Claude Code, Codex, Cursor, Windsurf, Antigravity, Hermes, Qoder) | `npx -y @qualixar/brief2mp4 && npx -y @qualixar/brief2motion` |
+| Video & anime skill only via npm (`@qualixar/brief2mp4`) | `npx -y @qualixar/brief2mp4` |
 | Claude Code (plugin — installs both `brief2mp4` and `brief2motion`) | `/plugin marketplace add qualixar/brief2mp4` then `/plugin install brief2mp4@brief2mp4` |
 | Codex (plugin) | `codex plugin marketplace add qualixar/brief2mp4` then `codex plugin add brief2mp4@brief2mp4` |
 | macOS / Linux / WSL (both apps) | `git clone https://github.com/qualixar/brief2mp4.git && bash brief2mp4/install.sh` |
