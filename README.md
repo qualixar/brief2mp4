@@ -129,7 +129,8 @@ The agent detects your OS, asks before installing Node, ffmpeg (and Git Bash on 
 
 | You use | Run |
 |---|---|
-| Claude Code (plugin) | `/plugin marketplace add qualixar/brief2mp4` then `/plugin install brief2mp4@brief2mp4` |
+| Any coding agent via npm (`npx` one-liner: Claude Code, Codex, Cursor, Windsurf, Antigravity, Hermes, Qoder) | `npx @qualixar/brief2mp4` (and `npx @qualixar/brief2motion` for websites) |
+| Claude Code (plugin — installs both `brief2mp4` and `brief2motion`) | `/plugin marketplace add qualixar/brief2mp4` then `/plugin install brief2mp4@brief2mp4` |
 | Codex (plugin) | `codex plugin marketplace add qualixar/brief2mp4` then `codex plugin add brief2mp4@brief2mp4` |
 | macOS / Linux / WSL (both apps) | `git clone https://github.com/qualixar/brief2mp4.git && bash brief2mp4/install.sh` |
 | Windows PowerShell (both apps) | `git clone https://github.com/qualixar/brief2mp4.git; powershell -ExecutionPolicy Bypass -File .\brief2mp4\install.ps1 -InstallTools` |

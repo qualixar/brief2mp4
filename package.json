@@ -1,0 +1,52 @@
+{
+  "name": "@qualixar/brief2mp4",
+  "version": "0.9.0",
+  "description": "Turn a written brief into a finished, checked MP4 motion graphic, anime movie/sakuga clip, documentary, or 3D animation in 82 art forms (HyperFrames, Three.js, Anime mode, Blender, ffmpeg) for Claude Code, Codex, Antigravity, Hermes, Qoder, and Cursor.",
+  "license": "MIT",
+  "author": {
+    "name": "Varun Pratap Bhardwaj",
+    "url": "https://github.com/qualixar"
+  },
+  "homepage": "https://github.com/qualixar/brief2mp4",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qualixar/brief2mp4.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qualixar/brief2mp4/issues"
+  },
+  "bin": {
+    "brief2mp4": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "plugin/skills/brief2mp4/",
+    "VERSION",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "brief2mp4",
+    "qualixar",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "cursor",
+    "video",
+    "motion-graphics",
+    "anime",
+    "sakuga",
+    "hyperframes",
+    "threejs",
+    "blender",
+    "ffmpeg"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
