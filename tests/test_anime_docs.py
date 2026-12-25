@@ -80,5 +80,18 @@ def test_readme_and_docs_have_dedicated_anime_section():
     assert "## Anime movies and sakuga" in readme
     assert "anime_probe.py" in readme
     assert "docs/anime-mode.md" in readme
+    assert "assets/anime-pipeline.png" in readme
+    assert "assets/anime-sakuga-strip.png" in readme
     docs_index = (REPO / "docs" / "README.md").read_text(encoding="utf-8")
     assert "anime-mode.md" in docs_index
+
+
+def test_every_local_image_in_readme_and_anime_doc_exists():
+    for md in (REPO / "README.md", REPO / "docs" / "anime-mode.md"):
+        text = md.read_text(encoding="utf-8")
+        for m in re.findall(r'src="([^"]+)"|!\[[^\]]*\]\(([^)]+)\)', text):
+            ref = m[0] or m[1]
+            if ref.startswith(("http://", "https://", "#")):
+                continue
+            target = (md.parent / ref).resolve()
+            assert target.is_file() and target.stat().st_size > 0, f"broken image in {md.name}: {ref}"

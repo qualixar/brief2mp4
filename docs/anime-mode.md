@@ -1,6 +1,10 @@
 # Anime Mode: Anime Movies, Sakuga Action, and Cel-Shaded Shorts
 
+![How brief2mp4 Anime Mode works](../assets/anime-pipeline.png)
+
 This guide explains how `brief2mp4` builds anime clips, fight scenes, openings, and cel-shaded 3D character videos on **macOS, Windows, and Linux**—including how your AI agent checks your computer first and asks before downloading any optional tool.
+
+![Example 11: 34-frame Sakuga Hit Breakdown](../assets/anime-sakuga-strip.png)
 
 ## You do not need a gaming PC to start
 

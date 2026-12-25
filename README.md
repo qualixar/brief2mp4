@@ -64,7 +64,7 @@ https://github.com/user-attachments/assets/40f4f310-5ce1-46b9-a899-ded3ba520e79
 <table>
   <tr>
     <td colspan="2" valign="top">
-      <a href="https://youtu.be/aP2wHwG_dSA"><img src="assets/film-andree-documentary.webp" width="100%" alt="Thumbnail: Claude Code made a full documentary, with the 1897 Andrée balloon photograph on the ice"></a>
+      <a href="https://youtu.be/aP2wHwG_dSA"><img src="assets/yt-documentary.webp" width="100%" alt="Thumbnail: Claude Code made a full documentary, with the 1897 Andrée balloon photograph on the ice"></a>
       <b>A full documentary from one brief, 6 min.</b> The 1897 Andrée balloon expedition, told with the expedition's own recovered photographs. Every script line carries a source, and the render is blocked if one is missing.<br>
       <a href="https://youtu.be/aP2wHwG_dSA">Watch the film and how it was made</a>
     </td>
@@ -241,7 +241,15 @@ Read next: the [character kit](plugin/skills/brief2mp4/characters/README-CHARACT
 
 ## Anime movies and sakuga
 
+<p align="center">
+  <img src="assets/anime-pipeline.png" alt="How brief2mp4 Anime Mode works: step 0 probes your macOS, Windows, or Linux machine and asks before downloading optional models; stages 1-5 lock a 6-line character model sheet, 24 fps shot list, key pencils, and colour script with 3 cheap approval stops; stages 6-8 build motion, sakuga VFX, and voice-first sound with the built-in zero-GPU kit or optional local tools; stage 9 measures drawing cadence, 16-frame hit strips, and 160 px silhouettes before delivering final.mp4 and REPORT.md" width="100%">
+</p>
+
 Ask for an anime clip, a sakuga fight or hit scene, an anime opening, a manga sequence brought to life, or a cel-shaded 3D VRM character, and brief2mp4 switches into **Anime mode**. You do not need a gaming PC or any technical knowledge of CUDA, VRAM, or Apple Silicon to get started.
+
+<p align="center">
+  <img src="assets/anime-sakuga-strip.png" alt="Example 11, 34-frame Sakuga Hit Breakdown (Zero GPU): four beats from Rooftop Strike (sprint on twos, tapered smear arc and slash, two-value black-and-white impact flash, and hitstop debris with STRIKE title), plus the 16-frame sequential verification strip and 160 px greyscale silhouette check from anime_check.py showing RESULT: PASS at 13.0 drawings/s and -14.0 LUFS" width="100%">
+</p>
 
 The first thing your agent does (in Claude Code, Codex, or Antigravity) is inspect your exact computer—macOS, Windows, or Linux—and tell you in plain English what works immediately and which optional tools fit your machine:
 
