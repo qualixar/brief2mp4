@@ -16,6 +16,7 @@
 *.css text eol=lf
 *.svg text eol=lf
 *.txt text eol=lf
+*.blood text eol=lf linguist-language=Blood linguist-detectable=true
 *.woff2 binary
 *.ttf binary
 *.pdf binary

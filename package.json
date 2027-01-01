@@ -1,7 +1,7 @@
 {
   "name": "@qualixar/brief2mp4",
-  "version": "0.9.0",
-  "description": "Turn a written brief into a finished, checked MP4 motion graphic, anime movie/sakuga clip, documentary, or 3D animation in 82 art forms (HyperFrames, Three.js, Anime mode, Blender, ffmpeg) for Claude Code, Codex, Antigravity, Hermes, Qoder, and Cursor.",
+  "version": "1.0.0",
+  "description": "Turn a written brief into a finished, checked MP4 motion graphic, anime movie/sakuga clip, documentary, or 3D animation across 4 native render engines (HyperFrames, Three.js, Blender, Bloodshot MetalRT in Blood) and 82 art forms for Claude Code, Codex, Antigravity, Hermes, Qoder, and Cursor.",
   "license": "MIT",
   "author": {
     "name": "Varun Pratap Bhardwaj",
@@ -41,6 +41,9 @@
     "hyperframes",
     "threejs",
     "blender",
+    "blood",
+    "bloodshot",
+    "metalrt",
     "ffmpeg"
   ],
   "engines": {

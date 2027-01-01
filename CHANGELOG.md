@@ -2,6 +2,17 @@
 
 All notable changes to brief2mp4. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2027-01-02
+
+### Added
+- **Fourth native render engine: Bloodshot (`Blood` MetalRT).**
+  - **`references/bloodshot.md` & `SKILL.md` routing:** routes procedural Apple Silicon MetalRT 3D path-traced shots (ceramics, glass, brushed metals, studio product turntables, and straight-alpha transparent `VP9 WebM` / `ProRes 4444` 3D plates layered inside HyperFrames) to [Bloodshot](https://github.com/anomalyco/bloodshot), with millisecond pre-render CPU/audio verification (`--lint --json`) and WCAG 2.3.1 flash + BS.1770-4 loudness QA (`bloodshot qa`).
+  - **Tested `.blood` starter package (`templates/bloodshot/`):** pure-Blood (`v0.0.30`) `SPEC.md` beat-sheet and 5% safe-margin shot planner (`package.blood`, `scene.blood`, `main.blood`, `scene_tests.blood`), plus `.gitattributes` Blood language indexing.
+  - **`scripts/doctor.sh` detection:** detects optional `bloodshot` installations alongside Blender, Python, the 3D pack, and the edit pack without failing required tool checks.
+
+### Changed
+- **1.0.0 milestone release:** updated `README.md`, `assets/banner.png`, `docs/README.md`, `references/ecosystem.md`, and plugin manifests (`package.json`, `VERSION`, Claude Code and Codex manifests) to `1.0.0` across all four native `$0` render engines (`HyperFrames · Three.js · Blender · Bloodshot`).
+
 ## [0.9.0] - 2026-12-25
 
 ### Added

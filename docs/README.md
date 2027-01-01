@@ -23,6 +23,7 @@ These are written for the agent, and they are the most detailed source for each 
 | Characters that walk and talk | [characters/README-CHARACTERS.md](../plugin/skills/brief2mp4/characters/README-CHARACTERS.md) |
 | Anime movies, sakuga VFX, timing, and OS/GPU tool setup | [references/anime.md](../plugin/skills/brief2mp4/references/anime.md), [references/anime-tools.md](../plugin/skills/brief2mp4/references/anime-tools.md), [anime/README-ANIME.md](../plugin/skills/brief2mp4/anime/README-ANIME.md) |
 | The 3D pack's commands and shot JSON | [3d/README-3D.md](../plugin/skills/brief2mp4/3d/README-3D.md) |
+| Bloodshot MetalRT procedural 3D, transparent plates and `.blood` starter | [references/bloodshot.md](../plugin/skills/brief2mp4/references/bloodshot.md) |
 | The edit pack's apps, recipes and MCP servers | [edit/README-EDIT.md](../plugin/skills/brief2mp4/edit/README-EDIT.md) |
 | Motion that looks finished, and timelines that render wrong | [references/motion-doctrine.md](../plugin/skills/brief2mp4/references/motion-doctrine.md), [references/render-traps.md](../plugin/skills/brief2mp4/references/render-traps.md) |
 | Sound, music and loudness | [references/sound.md](../plugin/skills/brief2mp4/references/sound.md) |

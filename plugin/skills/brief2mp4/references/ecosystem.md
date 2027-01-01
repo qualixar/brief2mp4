@@ -47,6 +47,7 @@ The rule for bringing anything in: **it must render frame-exact from time, or it
 | [google/filament](https://github.com/google/filament) | 20.7k | Apache-2.0 | Physically based rendering, accurate materials | Its post effects add per-frame noise; disable them for deterministic frames |
 | [theatre-js/theatre](https://github.com/theatre-js/theatre) | 13.0k | Apache-2.0 | A keyframe editor for Three.js and the DOM | Last push Aug 2024. Useful for hand-keyed camera paths: export the keyframes and seek them by `t` |
 | [blender/blender](https://github.com/blender/blender) | 22.0k | GPL (external tool) | Photoreal rendering, simulation, Geometry Nodes | Used headless. See `references/blender.md` |
+| [anomalyco/bloodshot](https://github.com/anomalyco/bloodshot) | 1.2k | MIT | Deterministic code-first 3D MetalRT path tracing (`t_ns -> Frame`), straight-alpha VP9 WebM / ProRes 4444 plates, millisecond CPU/audio QA | Fourth native render engine, authored in [anomalyco/blood](https://github.com/anomalyco/blood) (MIT). See `references/bloodshot.md` |
 
 ## 3D asset pipeline (what the 3D pack builds on)
 

@@ -19,3 +19,5 @@ venv/
 !assets/example08-five-worlds.mp4
 examples/10-3d-motion/build/
 examples/*/build.out
+.blood/
+plugin/skills/brief2mp4/templates/bloodshot/b2m_bloodshot
